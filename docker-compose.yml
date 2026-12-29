@@ -1,0 +1,33 @@
+name: frota360
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: frota360-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PG_DB}
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      TZ: America/Sao_Paulo
+    # wal_level=logical é o que permite ao Debezium ler as mudanças (CDC)
+    # max_slot_wal_keep_size evita encher o disco se o Debezium ficar parado
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_slot_wal_keep_size=2GB
+    ports:
+      - "127.0.0.1:${PG_PORT}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
