@@ -1,0 +1,27 @@
+resources:
+  schemas:
+    bronze:
+      catalog_name: ${var.catalogo}
+      name: ${var.schema_bronze}
+      comment: Eventos brutos da Frota 360, sem regra de negócio
+
+  volumes:
+    landing:
+      catalog_name: ${var.catalogo}
+      schema_name: ${resources.schemas.bronze.name}
+      name: landing
+      volume_type: MANAGED
+      comment: Área de chegada dos arquivos exportados do Redpanda
+
+  pipelines:
+    bronze_cdc:
+      name: frota360_${bundle.target}_bronze_cdc
+      catalog: ${var.catalogo}
+      schema: ${resources.schemas.bronze.name}
+      serverless: true
+      continuous: false
+      configuration:
+        frota360.landing: /Volumes/${var.catalogo}/${resources.schemas.bronze.name}/${resources.volumes.landing.name}
+      libraries:
+        - file:
+            path: ../pipelines/bronze_cdc.py

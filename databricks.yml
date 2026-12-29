@@ -1,0 +1,25 @@
+bundle:
+  name: frota360
+
+include:
+  - resources/*.yml
+
+# Só esta pasta vai para o workspace
+sync:
+  paths:
+    - pipelines
+
+variables:
+  catalogo:
+    description: Catálogo do Unity Catalog
+    default: workspace
+  schema_bronze:
+    description: Schema da camada bronze
+    default: frota360_dev_bronze
+
+workspace:
+  profile: frota360
+
+targets:
+  dev:
+    default: true
