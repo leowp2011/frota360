@@ -18,7 +18,11 @@ Todos os dados são sintéticos.
 1. Copie `.env.example` para `.env` e troque a senha.
 2. `docker compose up -d`
 3. `pip install -r requirements.txt` (em um ambiente virtual)
-4. `python simulador/erp.py carga`
+4. `python simulador/erp.py carga` (cria os cadastros e 12 meses de histórico)
 5. `python simulador/erp.py operar`
 
 Para recomeçar do zero (apaga o banco local): `docker compose down -v`
+
+## Testes
+
+`pip install -r requirements-dev.txt` e `pytest`. Os testes de pipeline precisam de Java 17; `pytest tests/test_historico.py` roda sem ele.

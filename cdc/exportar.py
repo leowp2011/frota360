@@ -16,7 +16,7 @@ from collections import defaultdict
 from confluent_kafka import Consumer, KafkaError, KafkaException
 from databricks.sdk import WorkspaceClient
 
-TABELAS = ["cliente", "equipamento", "contrato", "peca", "ordem_servico", "os_peca"]
+TABELAS = ["cliente", "equipamento", "contrato", "contrato_valor", "peca", "ordem_servico", "os_peca"]
 # Tópico no Redpanda -> pasta no Volume
 DESTINOS = {f"frota360.erp.{t}": f"cdc/{t}" for t in TABELAS}
 DESTINOS["frota360.telemetria"] = "telemetria"
@@ -72,6 +72,7 @@ def main():
 
     consumidor = Consumer({
         "bootstrap.servers": a.broker,
+        "broker.address.family": "v4",  # no Windows, localhost pode resolver para IPv6 e falhar
         "group.id": "frota360-exportador",
         "auto.offset.reset": "earliest",
         "enable.auto.commit": False,

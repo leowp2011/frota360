@@ -2,7 +2,7 @@
 from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
-TABELAS = ["cliente", "equipamento", "contrato", "peca", "ordem_servico", "os_peca"]
+TABELAS = ["cliente", "equipamento", "contrato", "contrato_valor", "peca", "ordem_servico", "os_peca"]
 LANDING = spark.conf.get("frota360.landing")
 SCHEMA = "topico STRING, particao INT, posicao BIGINT, publicado_ms BIGINT, chave STRING, valor STRING"
 
