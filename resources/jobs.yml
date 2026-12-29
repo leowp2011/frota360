@@ -1,0 +1,21 @@
+resources:
+  jobs:
+    atualizar:
+      name: frota360_${bundle.target}_atualizar
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: bronze
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.bronze_cdc.id}
+        - task_key: silver
+          depends_on:
+            - task_key: bronze
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.silver_erp.id}
+        # Em sequência porque o Free Edition aceita um pipeline ativo por vez
+        - task_key: telemetria
+          depends_on:
+            - task_key: silver
+          run_if: ALL_DONE
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.telemetria.id}

@@ -1,0 +1,26 @@
+variables:
+  schema_silver:
+    description: Schema da camada silver
+    default: frota360_dev_silver
+
+resources:
+  schemas:
+    silver:
+      catalog_name: ${var.catalogo}
+      name: ${var.schema_silver}
+      comment: Entidades do ERP limpas, tipadas e com histórico
+
+  pipelines:
+    silver_erp:
+      name: frota360_${bundle.target}_silver_erp
+      catalog: ${var.catalogo}
+      schema: ${resources.schemas.silver.name}
+      serverless: true
+      continuous: false
+      # Permite importar regras_erp.py a partir de silver_erp.py
+      root_path: ../pipelines
+      configuration:
+        frota360.bronze: ${var.catalogo}.${resources.schemas.bronze.name}
+      libraries:
+        - file:
+            path: ../pipelines/silver_erp.py
