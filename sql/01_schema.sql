@@ -41,6 +41,17 @@ CREATE TABLE erp.contrato (
 -- Uma máquina só pode ter um contrato ativo por vez.
 CREATE UNIQUE INDEX uq_contrato_ativo ON erp.contrato (equipamento_id) WHERE status = 'ATIVO';
 
+-- Valor de cada contrato ao longo do tempo. O reajuste vale a partir de vigente_desde,
+-- que pode ser diferente do momento em que o CDC capturou a mudança.
+CREATE TABLE erp.contrato_valor (
+    contrato_id   integer NOT NULL REFERENCES erp.contrato,
+    vigente_desde date NOT NULL,
+    valor_mensal  numeric(12,2) NOT NULL CHECK (valor_mensal > 0),
+    criado_em     timestamptz NOT NULL DEFAULT now(),
+    atualizado_em timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (contrato_id, vigente_desde)
+);
+
 CREATE TABLE erp.peca (
     peca_id        integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     descricao      text NOT NULL,

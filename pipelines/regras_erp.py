@@ -28,6 +28,9 @@ TABELAS = {
         "contrato_id": "int", "cliente_id": "int", "equipamento_id": "int", "valor_mensal": "decimal(12,2)",
         "sla_horas": "int", "data_inicio": "date", "data_fim": "date", "status": "string", **CARIMBOS},
         scd=2, regra="valor_mensal > 0 AND data_inicio IS NOT NULL"),
+    "contrato_valor": Tabela(("contrato_id", "vigente_desde"), {
+        "contrato_id": "int", "vigente_desde": "date", "valor_mensal": "decimal(12,2)", **CARIMBOS},
+        regra="valor_mensal > 0"),
     "peca": Tabela(("peca_id",), {
         "peca_id": "int", "descricao": "string", "custo_unitario": "decimal(12,2)", **CARIMBOS},
         regra="custo_unitario >= 0"),

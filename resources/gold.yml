@@ -1,0 +1,25 @@
+variables:
+  schema_gold:
+    description: Schema da camada gold
+    default: frota360_dev_gold
+
+resources:
+  schemas:
+    gold:
+      catalog_name: ${var.catalogo}
+      name: ${var.schema_gold}
+      comment: Modelo estrela da Frota 360, pronto para o Power BI
+
+  pipelines:
+    modelo_estrela:
+      name: frota360_${bundle.target}_gold
+      catalog: ${var.catalogo}
+      schema: ${resources.schemas.gold.name}
+      serverless: true
+      continuous: false
+      root_path: ../pipelines
+      configuration:
+        frota360.silver: ${var.catalogo}.${resources.schemas.silver.name}
+      libraries:
+        - file:
+            path: ../pipelines/gold.py
