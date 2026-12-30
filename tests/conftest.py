@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-for pasta in ("pipelines", "simulador"):
+for pasta in ("pipelines", "simulador", "batch"):
     sys.path.insert(0, str(Path(__file__).parents[1] / pasta))
 
 

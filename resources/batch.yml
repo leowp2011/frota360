@@ -1,0 +1,16 @@
+resources:
+  pipelines:
+    batch:
+      name: frota360_${bundle.target}_batch
+      catalog: ${var.catalogo}
+      schema: ${resources.schemas.silver.name}
+      serverless: true
+      continuous: false
+      root_path: ../pipelines
+      configuration:
+        frota360.bronze: ${var.catalogo}.${resources.schemas.bronze.name}
+        frota360.silver: ${var.catalogo}.${resources.schemas.silver.name}
+        frota360.landing: /Volumes/${var.catalogo}/${resources.schemas.bronze.name}/${resources.volumes.landing.name}
+      libraries:
+        - file:
+            path: ../pipelines/batch.py
